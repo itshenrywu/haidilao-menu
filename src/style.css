@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --color-brand: #c8102e;
+}
+
+@layer base {
+  body {
+    @apply bg-stone-50 text-stone-900 antialiased;
+  }
+
+  button,
+  select,
+  label {
+    @apply cursor-pointer disabled:cursor-not-allowed;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+@layer components {
+  /* 手機上字級要 16px 以上，iOS 點輸入框才不會自動放大畫面 */
+  .field {
+    @apply h-10 min-w-0 rounded-lg border border-stone-300 bg-white px-3 text-base sm:h-9 sm:text-sm;
+  }
+}
